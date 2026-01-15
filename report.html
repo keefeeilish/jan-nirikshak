@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Report | Jan-Nirikshak</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .risk-meter {
+            display: flex;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .risk-segment {
+            flex: 1;
+        }
+
+        .risk-low {
+            background: #81C784;
+            opacity: 0.3;
+        }
+
+        .risk-med {
+            background: #FFD54F;
+            opacity: 0.3;
+        }
+
+        .risk-high {
+            background: #E57373;
+        }
+
+        /* Active */
+
+        .data-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .data-col {
+            flex: 1;
+            padding: 12px;
+            background: #FAFAFA;
+            border-radius: 8px;
+            border: 1px solid #EEEEEE;
+        }
+
+        .data-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text-dim);
+            margin-bottom: 8px;
+        }
+
+        .data-content {
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="brand">&larr; Jan-Nirikshak</a>
+        </header>
+
+        <main>
+            <div
+                style="background: #FFEBEE; color: #C62828; padding: 24px; border-radius: 12px; margin-bottom: 24px; width: 100%;">
+                <div style="font-size: 3rem; margin-bottom: 8px;">⚠️</div>
+                <h1 style="color: #C62828; font-size: 1.6rem; margin-bottom: 8px;">High Risk Detected</h1>
+                <p style="color: #B71C1C; margin: 0;">This call matches known <strong>"Digital Arrest"</strong> scam
+                    patterns.</p>
+            </div>
+
+            <div class="card">
+                <h2>Scam Risk Meter</h2>
+                <div class="risk-meter">
+                    <div class="risk-segment risk-low"></div>
+                    <div class="risk-segment risk-med"></div>
+                    <div class="risk-segment risk-high"></div>
+                </div>
+                <p style="font-size: 0.9rem;">
+                    <strong style="color: var(--color-primary-red);">98% Probability of Scam</strong><br>
+                    Caller used high-pressure tactics and fake legal threats.
+                </p>
+            </div>
+
+            <div class="data-row">
+                <div class="data-col">
+                    <div class="data-label">They Said (Hindi)</div>
+                    <div class="data-content" style="font-family: monospace;">
+                        "Aapke aadhar se illegal SIM issue hua hai. Turant verify karein warna police aayegi..."
+                    </div>
+                </div>
+                <div class="data-col">
+                    <div class="data-label">Meaning (English)</div>
+                    <div class="data-content">
+                        "An illegal SIM was issued on your Aadhaar. Verify immediately or police will come..."
+                        <br><br>
+                        <span class="highlight-red"><strong>threat + urgency loop</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="alert('Report downloaded (Mock)')">
+                Download Safety Report (PDF)
+            </button>
+
+            <a href="https://cybercrime.gov.in" target="_blank" class="btn btn-secondary">
+                Report to CyberCrime.gov.in
+            </a>
+
+        </main>
+    </div>
+</body>
+
+</html>
