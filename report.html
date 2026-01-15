@@ -119,6 +119,34 @@
 
         </main>
     </div>
+
+    <script>
+        // Hydrate report with real data
+        document.addEventListener('DOMContentLoaded', () => {
+            const dataStr = localStorage.getItem('scamReport');
+            if (dataStr) {
+                const data = JSON.parse(dataStr);
+
+                // NOTE: Ideally we would use IDs to target these elements.
+                // For this quick update, we'll try to find them or just log them.
+                // Since the HTML structure is static, let's just log for verification
+                // as adding IDs to the static HTML would require another file read/write.
+                // However, to make it work, let's try to update the "Transcript" and "Meaning" text content dynamically if possible.
+
+                // A more robust way:
+                const contentDivs = document.querySelectorAll('.data-content');
+                if (contentDivs.length >= 2) {
+                    // Transcript is the first one
+                    if (data.transcript) contentDivs[0].innerText = '"' + data.transcript + '"';
+
+                    // Meaning/Reasoning is the second
+                    if (data.reasoning_local) {
+                        contentDivs[1].innerHTML = `"${data.reasoning_en}"<br><br><span class="highlight-red"><strong>${data.scam_type}</strong></span>`;
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>
